@@ -1,0 +1,137 @@
+{
+  "benchmark": "living-docs seeded drift",
+  "synthetic": true,
+  "seed": 20261212,
+  "methodology": "Synthetic fixture: a tiny library (textkit) in two versions and a docs page written against v1. v2 seeds 4 behaviour changes, removes 1 function (error case), and leaves 3 behaviours unchanged (controls); 1 example is deliberately nondeterministic (unseeded random). Detection = seeded examples flagged drift under v2; false alarms = controls flagged under v2; correction quality = deterministic proposals (confidence >= 0.9) applied then re-checked under v2, plus error and nondeterministic proposals correctly withheld at low confidence. Outcomes are deterministic; the nondeterministic example's exact output is not recorded.",
+  "metrics": {
+    "baseline_passed_under_v1": 8,
+    "baseline_expected_under_v1": 8,
+    "seeded_changes": 4,
+    "seeded_changes_detected": 4,
+    "detection_rate": 1.0,
+    "controls": 3,
+    "false_alarms": 0,
+    "false_alarm_rate": 0.0,
+    "error_case_status": "error",
+    "error_case_proposal": {
+      "kind": "error",
+      "confidence": 0.2,
+      "has_replacement": false,
+      "applied": false
+    },
+    "nondeterministic_case_status": "drift",
+    "nondeterministic_case_proposal": {
+      "kind": "output-drift",
+      "confidence": 0.3,
+      "has_replacement": true,
+      "applied": false
+    },
+    "proposals_applied": 4,
+    "applied_now_passing": 4,
+    "correction_success_rate": 1.0
+  },
+  "per_example": [
+    {
+      "id": "greet-basic",
+      "category": "seeded-change",
+      "status_under_v1": "pass",
+      "status_under_v2": "drift",
+      "proposal": {
+        "kind": "output-drift",
+        "confidence": 0.95,
+        "has_replacement": true,
+        "applied": true
+      },
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "slugify-basic",
+      "category": "seeded-change",
+      "status_under_v1": "pass",
+      "status_under_v2": "drift",
+      "proposal": {
+        "kind": "output-drift",
+        "confidence": 0.95,
+        "has_replacement": true,
+        "applied": true
+      },
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "total-price-basic",
+      "category": "seeded-change",
+      "status_under_v1": "pass",
+      "status_under_v2": "drift",
+      "proposal": {
+        "kind": "output-drift",
+        "confidence": 0.95,
+        "has_replacement": true,
+        "applied": true
+      },
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "truncate-basic",
+      "category": "seeded-change",
+      "status_under_v1": "pass",
+      "status_under_v2": "drift",
+      "proposal": {
+        "kind": "output-drift",
+        "confidence": 0.95,
+        "has_replacement": true,
+        "applied": true
+      },
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "legacy-format-basic",
+      "category": "error",
+      "status_under_v1": "pass",
+      "status_under_v2": "error",
+      "proposal": {
+        "kind": "error",
+        "confidence": 0.2,
+        "has_replacement": false,
+        "applied": false
+      },
+      "status_after_correction": "error"
+    },
+    {
+      "id": "shout-basic",
+      "category": "control",
+      "status_under_v1": "pass",
+      "status_under_v2": "pass",
+      "proposal": null,
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "add-basic",
+      "category": "control",
+      "status_under_v1": "pass",
+      "status_under_v2": "pass",
+      "proposal": null,
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "reverse-basic",
+      "category": "control",
+      "status_under_v1": "pass",
+      "status_under_v2": "pass",
+      "proposal": null,
+      "status_after_correction": "pass"
+    },
+    {
+      "id": "random-value",
+      "category": "nondeterministic",
+      "status_under_v1": "drift",
+      "status_under_v2": "drift",
+      "proposal": {
+        "kind": "output-drift",
+        "confidence": 0.3,
+        "has_replacement": true,
+        "applied": false
+      },
+      "status_after_correction": "drift"
+    }
+  ]
+}
