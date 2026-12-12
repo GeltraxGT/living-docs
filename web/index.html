@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Docs — documentation that tests itself</title>
+<meta name="description" content="In-browser simulation of Living Docs: living examples, drift detection, and correction proposals with confidence.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAIklEQVR4nGMQsTP6TwlmGIYGHHuXjBePGjAyDBj4lEh3AwD0I+fQ8l4GIQAAAABJRU5ErkJggg==">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <p class="eyebrow">Living Docs</p>
+  <h1>Documentation that tests itself</h1>
+  <p class="lede">Every code example below declares its expected output with
+  <code># =&gt;</code> lines. A check runs each example and compares actual
+  output against the document. When the library changes, the docs that no
+  longer match are flagged as drift — with a diff, and a correction proposal
+  whose confidence says how safe it is to apply.</p>
+  <p class="simulation-label" id="simulation-label">
+    <strong>In-browser simulation.</strong> This page replays the Living Docs
+    workflow with a small scripted library so you can click through it. No
+    Python runs here and nothing is sent anywhere; the real tool is the
+    command-line checker in this repository.
+  </p>
+</header>
+
+<main>
+  <section class="controls" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Try it</h2>
+    <ol class="steps">
+      <li>Run the check against library <strong>v1</strong> — the version the docs were written for.</li>
+      <li>Flip the <strong>code changed</strong> toggle to library <strong>v2</strong> and run the check again.</li>
+      <li>Review each drift flag and proposal. Apply the confident ones, then re-check.</li>
+    </ol>
+    <div class="control-row">
+      <button type="button" id="version-toggle" aria-pressed="false">
+        Code changed: library v1 (docs match)
+      </button>
+      <button type="button" id="run-check" class="primary">Run check</button>
+      <button type="button" id="reset-demo">Reset demo</button>
+    </div>
+    <p id="results-summary" class="summary" role="status" aria-live="polite">
+      Not checked yet. Run the check to test every example on this page.
+    </p>
+  </section>
+
+  <div id="loading" class="loading" role="status">
+    <span class="spinner" aria-hidden="true"></span>
+    Loading the documentation page…
+  </div>
+
+  <article id="docs-page" class="docs-page" hidden aria-labelledby="docs-heading">
+    <h2 id="docs-heading">acme-utils — user guide</h2>
+    <p class="docs-note">Sample documentation page. Each example is a living
+    example: the <code># =&gt;</code> line is the output the document promises.</p>
+    <div id="examples"></div>
+  </article>
+
+  <section class="explainer" aria-labelledby="explainer-heading">
+    <h2 id="explainer-heading">How confidence works</h2>
+    <ul>
+      <li><strong>Deterministic drift (confidence 0.90 or higher):</strong> the
+      example is re-run; identical output twice means the new behaviour is
+      stable, so updating the document is proposed as safe.</li>
+      <li><strong>Nondeterministic output (confidence 0.40 or lower):</strong>
+      two runs disagree, so no single expected output can be written into the
+      doc. The proposal is flagged low-confidence and cannot be applied.</li>
+      <li><strong>Errors (confidence 0.50 or lower, proposal withheld):</strong>
+      if the example crashes, the document must not silently rewrite itself
+      around the crash. A human decides whether the code or the doc is wrong.</li>
+    </ul>
+    <p class="trust-note">Trust note: the real checker executes the code in
+    your documentation, exactly like running your test suite. Only run living
+    docs you trust; there is no sandbox.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Living Docs — a self-contained demo page. No external resources are loaded.</p>
+</footer>
+
+<script src="living.js"></script>
+</body>
+</html>
